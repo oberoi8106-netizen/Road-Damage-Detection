@@ -1,0 +1,365 @@
+{% extends "base.html" %}
+
+{% block title %}RoadGuard | Detect. Report. Repair.{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner (Height ~340px-380px, Left-to-Right Gradient, Left-Aligned Content) -->
+<section class="hero-banner">
+    <div class="hero-overlay"></div>
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1 class="hero-title">RoadGuard</h1>
+            <h2 class="hero-subtitle">Detect. Report. Repair.</h2>
+            <p class="hero-desc">
+                Helping build safer and smoother roads for a better tomorrow.
+            </p>
+            {% if session.get('user_id') %}
+            <a href="#report-section" class="btn-hero-cta">
+                <!-- Camera SVG Icon -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                </svg>
+                <span>Report Road Damage &rarr;</span>
+            </a>
+            {% else %}
+            <a href="{{ url_for('user_login', next=url_for('home') + '#report-section') }}" class="btn-hero-cta">
+                <!-- Camera SVG Icon -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                </svg>
+                <span>Report Road Damage &rarr;</span>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- 4-Step Horizontal Feature Row (Directly below Hero, No Section Header) -->
+<section id="how-it-works" class="features-section" aria-label="How It Works">
+    <span class="sr-only">How It Works</span>
+    <div class="features-container">
+        <div class="features-grid">
+            <!-- Card 1 -->
+            <div class="feature-card">
+                <div class="feature-icon-badge">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                        <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                </div>
+                <div class="feature-content">
+                    <h3 class="feature-title">Upload Photo</h3>
+                    <span class="sr-only">Photograph &amp; Traffic</span>
+                    <p class="feature-desc">Click a clear photo of the damaged road with location.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="feature-card">
+                <div class="feature-icon-badge">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="16" height="16" rx="2" ry="2"/>
+                        <rect x="9" y="9" width="6" height="6"/>
+                        <line x1="9" y1="1" x2="9" y2="4"/>
+                        <line x1="15" y1="1" x2="15" y2="4"/>
+                        <line x1="9" y1="20" x2="9" y2="23"/>
+                        <line x1="15" y1="20" x2="15" y2="23"/>
+                        <line x1="20" y1="9" x2="23" y2="9"/>
+                        <line x1="20" y1="14" x2="23" y2="14"/>
+                        <line x1="1" y1="9" x2="4" y2="9"/>
+                        <line x1="1" y1="14" x2="4" y2="14"/>
+                    </svg>
+                </div>
+                <div class="feature-content">
+                    <h3 class="feature-title">AI Analysis</h3>
+                    <span class="sr-only">YOLOv8 AI Vision</span>
+                    <p class="feature-desc">Our AI detects the type and severity of the damage.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="feature-card">
+                <div class="feature-icon-badge">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <polyline points="9 12 11 14 15 10"/>
+                    </svg>
+                </div>
+                <div class="feature-content">
+                    <h3 class="feature-title">Track Progress</h3>
+                    <span class="sr-only">Rule-Based Priority</span>
+                    <p class="feature-desc">Check the status of your report in real-time.</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="feature-card">
+                <div class="feature-icon-badge">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="21" x2="21" y2="21"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                        <polyline points="12 3 2 10 22 10 12 3"/>
+                        <line x1="6" y1="10" x2="6" y2="21"/>
+                        <line x1="10" y1="10" x2="10" y2="21"/>
+                        <line x1="14" y1="10" x2="14" y2="21"/>
+                        <line x1="18" y1="10" x2="18" y2="21"/>
+                    </svg>
+                </div>
+                <div class="feature-content">
+                    <h3 class="feature-title">Faster Action</h3>
+                    <span class="sr-only">Municipal Triage</span>
+                    <p class="feature-desc">Help authorities fix the problem quickly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Inline "Report Road Damage" Form Card (Max-width ~760px, Centered) -->
+<section id="report-section" class="report-section">
+    <span class="sr-only">Report road damage</span>
+    <div class="report-container">
+        <div class="report-card">
+            
+            <!-- Header Row -->
+            <div class="report-card-header">
+                <div class="report-badge-icon">
+                    <!-- Blue document icon -->
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                </div>
+                <div class="report-header-text">
+                    <h2 class="report-title">Report Road Damage</h2>
+                    <p class="report-subtitle">Upload a photo and provide location to report road issues.</p>
+                </div>
+            </div>
+
+            <!-- Error Alerts -->
+            {% if error %}
+            <div class="alert error" role="alert">
+                <strong>Error:</strong> {{ error }}
+            </div>
+            {% endif %}
+
+            <!-- Success Alerts & AI Detection Results -->
+            {% if message %}
+            <div class="alert success" role="status">
+                {{ message }}
+            </div>
+
+            <div class="result" id="resultsBlock">
+                {% if report_id %}
+                <div class="report-id-banner">
+                    <span class="report-id-label">Report Tracking ID:</span>
+                    <span class="tracking-pill">#{{ report_id }}</span>
+                    <span class="saved-db-indicator">● Saved to Database</span>
+                </div>
+                {% endif %}
+
+                <div class="meta-row">
+                    <p><strong>Reported location:</strong> {{ location }}</p>
+                    <p><strong>Road Traffic Level:</strong> {{ traffic_level }} Traffic</p>
+                </div>
+
+                <div class="images-comparison-grid">
+                    <div class="img-preview-box">
+                        <h4>Original road photograph</h4>
+                        <span class="subtext-img">Original Uploaded Photograph</span>
+                        <div class="img-frame">
+                            <img src="{{ url_for('static', filename=image_url) }}" alt="Original Uploaded Photograph">
+                        </div>
+                    </div>
+
+                    {% if annotated_url %}
+                    <div class="img-preview-box">
+                        <h4>AI detection result (YOLOv8n)</h4>
+                        <span class="subtext-img">AI-Annotated Detection Result</span>
+                        <div class="img-frame">
+                            <img src="{{ url_for('static', filename=annotated_url) }}" alt="AI-Annotated Detection Result">
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% if annotated_url %}
+                <div class="detections-card">
+                    <h3>Detected Objects</h3>
+                    {% if detections %}
+                    <div class="detected-tags-list">
+                        {% for d in detections %}
+                        <div class="detection-tag">
+                            <span class="tag-name">{{ d.name }}</span>
+                            <span class="tag-conf">{{ d.confidence }}% confidence</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="no-defect-msg">
+                        No damage detected above confidence threshold (0.15).
+                    </p>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                {% if severity %}
+                <div class="severity-result-box">
+                    <h3>Damage Severity Analysis</h3>
+                    <div class="analysis-stats-row">
+                        <div class="stat-item">
+                            <span class="stat-lbl">Severity Level:</span>
+                            <span class="badge priority-{{ severity.level|lower|replace(' ', '-') }}">{{ severity.level }}</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-lbl">Detected Defects:</span>
+                            <span class="stat-val">{{ severity.count }} (Cracks &amp; Potholes)</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-lbl">Coverage:</span>
+                            <span class="stat-val">{{ severity.coverage }}%</span>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if priority %}
+                <div class="priority-result-box {{ priority.badge_class }}">
+                    <h3>Recommended Repair Priority</h3>
+                    <div class="priority-meta-grid">
+                        <div>
+                            <strong>Priority Level:</strong>
+                            <span class="badge {{ priority.badge_class }}">{{ priority.level }}</span>
+                        </div>
+                        <div>
+                            <strong>Traffic Level:</strong>
+                            <span>{{ priority.traffic_level }}</span>
+                        </div>
+                    </div>
+                    <div class="priority-reason-box">
+                        <strong>Decision Support Rationale:</strong>
+                        <p>{{ priority.reason }}</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Citizen Verification Status Banner -->
+            {% if session.get('user_id') %}
+            <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:6px; padding:9px 12px; margin-bottom:18px; font-size:12.5px; color:#1D4ED8; display:flex; align-items:center; gap:8px;">
+                <span><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Logged in as citizen: <strong>{{ session.get('user_name') }}</strong> ({{ session.get('user_email') }})</span>
+            </div>
+            {% else %}
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; padding:9px 12px; margin-bottom:18px; font-size:12.5px; color:#475569; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><strong>Citizen Verification:</strong> Sign in before reporting to track this repair on your personal dashboard.</span>
+                <a href="{{ url_for('user_login', next=url_for('home') + '#report-section') }}" style="color:#1D4ED8; font-weight:700; text-decoration:none;">Log In &rarr;</a>
+            </div>
+            {% endif %}
+
+            <!-- Upload Form -->
+            <form id="reportForm" action="{{ url_for('home') }}" method="post" enctype="multipart/form-data" class="report-form">
+                <input type="hidden" name="traffic_level" value="Medium">
+
+                <!-- 1. Upload Image Field -->
+                <div class="form-group">
+                    <label for="image" class="form-label">Upload Image</label>
+                    <div class="file-box-wrapper">
+                        <input id="image" name="image" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" required class="native-file-input">
+                    </div>
+                    <!-- Live preview container -->
+                    <div id="imagePreviewContainer" class="preview-container" style="display: none;">
+                        <span class="preview-title">Selected Image Preview:</span>
+                        <img id="imagePreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Preview">
+                    </div>
+                </div>
+
+                <!-- 2. Location Field -->
+                <div class="form-group">
+                    <label for="location" class="form-label">Location</label>
+                    <div class="location-input-container">
+                        <svg class="location-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <input id="location" name="location" type="text" maxlength="200" placeholder="Enter location (e.g. Sector 128, Noida)" required class="location-input">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" class="btn-submit-report">
+                    <!-- Paper Plane SVG Icon -->
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                    <span>Submit Report</span>
+                </button>
+            </form>
+
+        </div>
+
+        <span class="sr-only">Decision Support Notice: Automated visual defect triage. Certified structural engineering assessments are recommended for municipal repair planning.</span>
+    </div>
+</section>
+
+<!-- Modals for Track Reports, About, and Contact to keep the page clean and compact -->
+<div id="trackModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="trackModalTitle">
+    <div class="modal-content" id="track-section">
+        <button type="button" class="modal-close-btn" aria-label="Close">&times;</button>
+        <h3 id="trackModalTitle" class="modal-title">Track Report Status</h3>
+        <p class="modal-desc">Enter your numeric Report Tracking ID to verify repair progress.</p>
+        <form action="{{ url_for('home') }}" method="get" class="compact-track-form">
+            <input type="number" name="track_id" placeholder="Enter Report ID (e.g. 1)" value="{{ track_id_query or '' }}" min="1" required class="compact-input">
+            <button type="submit" class="btn-compact-track">Track</button>
+        </form>
+
+        {% if track_error %}
+        <div class="alert error" style="margin-top: 14px; margin-bottom: 0;">
+            {{ track_error }}
+        </div>
+        {% endif %}
+
+        {% if tracked_report %}
+        <div class="tracked-result-compact" style="margin-top: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <span style="font-weight: 700; color: #0F172A;">Report #{{ tracked_report.id }} &mdash; {{ tracked_report.location }}</span>
+                <span class="badge priority-{{ tracked_report.status|lower|replace(' ', '-') }}">● {{ tracked_report.status }}</span>
+            </div>
+            <div style="font-size: 13px; color: #64748B;">
+                Severity: <strong>{{ tracked_report.severity }}</strong> | Priority: <strong>{{ tracked_report.repair_priority }}</strong> | Date: {{ tracked_report.created_at[:10] }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div id="aboutModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="modal-content" id="about-section">
+        <button type="button" class="modal-close-btn" aria-label="Close">&times;</button>
+        <h3 id="aboutModalTitle" class="modal-title">About RoadGuard</h3>
+        <p class="modal-desc">
+            RoadGuard uses deep-learning computer vision (YOLOv8 Nano) to detect road surface distress (cracks, potholes, and manholes) and compute triage repair priorities for municipal civic departments.
+        </p>
+    </div>
+</div>
+
+<div id="contactModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal-content" id="contact-section">
+        <button type="button" class="modal-close-btn" aria-label="Close">&times;</button>
+        <h3 id="contactModalTitle" class="modal-title">Contact &amp; Grievance Support</h3>
+        <p class="modal-desc">
+            Municipal Infrastructure Helpdesk<br>
+            Email: <strong>support@roadguard.gov.in</strong><br>
+            Toll-Free Helpline: <strong>1800-ROADS-2026</strong>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

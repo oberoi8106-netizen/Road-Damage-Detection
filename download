@@ -1,0 +1,15 @@
+# Python virtual environment & bytecode
+.venv/
+__pycache__/
+*.pyc
+
+# Local secrets & instance database
+.env
+instance/*.db
+
+# Uploaded media (preserve directory via .gitkeep)
+static/uploads/*
+!static/uploads/.gitkeep
+
+# AI Model weights & training runs
+runs/

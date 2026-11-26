@@ -1,0 +1,7 @@
+# Road Damage Detection and Repair Priority System
+# Python Dependencies
+
+Flask>=3.0.0
+Pillow>=10.0.0
+ultralytics>=8.0.0
+Werkzeug>=3.0.0

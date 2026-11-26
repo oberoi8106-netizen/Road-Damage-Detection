@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+{% block title %}Report #{{ report.id }} Details | RoadGuard AI Portal{% endblock %}
+
+{% block head_extra %}
+<style>
+    .details-container {
+        max-width: 1200px;
+        margin: 28px auto 60px;
+        padding: 0 24px;
+    }
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #ffffff;
+        color: #1e293b;
+        text-decoration: none;
+        padding: 9px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        border: 1px solid #cbd5e1;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        transition: background 0.2s;
+    }
+    .btn-back:hover {
+        background: #f8fafc;
+    }
+    .card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        margin-bottom: 24px;
+    }
+    .report-header-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+        align-items: center;
+    }
+    .status-update-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 16px;
+    }
+    .status-form {
+        display: flex;
+        gap: 10px;
+        margin-top: 8px;
+    }
+    .status-form select {
+        flex-grow: 1;
+        padding: 9px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 13px;
+        background: #fff;
+        margin-bottom: 0;
+    }
+    .btn-update {
+        background: #1455CC;
+        color: white;
+        border: none;
+        padding: 9px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.2s;
+    }
+    .btn-update:hover {
+        background: #0F44A8;
+    }
+    .image-comparison-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-bottom: 24px;
+    }
+    .image-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+    .image-card h3 {
+        margin: 0 0 12px;
+        font-size: 15px;
+        color: #1e293b;
+        font-weight: 700;
+    }
+    .image-preview {
+        width: 100%;
+        height: 380px;
+        object-fit: contain;
+        background: #0f172a;
+        border-radius: 10px;
+        display: block;
+    }
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-top: 12px;
+    }
+    th, td {
+        padding: 10px 12px;
+        text-align: left;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    th {
+        background: #f8fafc;
+        color: #475569;
+        font-weight: 700;
+    }
+    @media(max-width: 900px) {
+        .image-comparison-grid, .details-grid, .report-header-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="details-container">
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, msg in messages %}
+            <div class="alert {{ category }}">{{ msg }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="top-bar">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn-back">
+            &larr; Back to All Reports
+        </a>
+        <span style="color:#64748b;font-size:13px;">
+            Submitted on: <strong>{{ report.created_at }}</strong>
+        </span>
+    </div>
+
+    <!-- Header Card & Status Management -->
+    <div class="card">
+        <div class="report-header-grid">
+            <div>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                    <h1 style="margin:0;font-size:24px;color:#0f172a;">
+                        Report #{{ report.id }}
+                    </h1>
+                    <span class="status-badge status-{{ report.status|replace(' ', '-') }}">
+                        ● {{ report.status }}
+                    </span>
+                </div>
+                <p style="margin:0;font-size:16px;color:#334155;">
+                    <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><strong>Location:</strong> {{ report.location }}
+                </p>
+            </div>
+
+            <!-- Update Status Form -->
+            <div class="status-update-box">
+                <strong style="font-size:12px;color:#475569;text-transform:uppercase;letter-spacing:0.5px;">Update Repair Workflow Status</strong>
+                <form action="{{ url_for('admin_update_status', report_id=report.id) }}" method="post" class="status-form">
+                    <select name="status" id="status_select">
+                        {% for st in valid_statuses %}
+                        <option value="{{ st }}" {% if report.status == st %}selected{% endif %}>
+                            {{ st }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn-update">Save Status</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visual Evidence Grid -->
+    <div class="image-comparison-grid">
+        <div class="image-card">
+            <h3>Original Uploaded Photograph</h3>
+            <img
+                src="{{ url_for('static', filename='uploads/' ~ report.image_filename) }}"
+                alt="Original uploaded road photograph"
+                class="image-preview"
+            >
+        </div>
+        <div class="image-card">
+            <h3>AI-Annotated Detection Result (YOLOv8n)</h3>
+            <img
+                src="{{ url_for('static', filename='uploads/' ~ report.annotated_image_filename) }}"
+                alt="AI-annotated road damage photograph"
+                class="image-preview"
+            >
+        </div>
+    </div>
+
+    <!-- Details Grid: AI Detection & Severity vs Repair Priority -->
+    <div class="details-grid">
+
+        <!-- Card 1: AI Defect Detections -->
+        <div class="card">
+            <h3 style="margin:0 0 14px;color:#0f172a;font-size:16px;">AI Detection &amp; Severity Analysis</h3>
+
+            <p style="margin:6px 0;">
+                <strong>Estimated Severity Level:</strong>
+                <span class="badge priority-{{ report.severity|lower|replace(' ', '-') }}">
+                    {{ report.severity }}
+                </span>
+            </p>
+
+            <p style="margin:6px 0;">
+                <strong>Total Damage Defect Count:</strong>
+                {{ report.damage_count }} instances
+            </p>
+
+            <p style="margin:6px 0;">
+                <strong>Estimated Bounding-Box Coverage:</strong>
+                {{ report.coverage }}%
+            </p>
+
+            <h4 style="margin:18px 0 6px;font-size:13px;color:#475569;text-transform:uppercase;">
+                Detected Instances (Confidence Scores)
+            </h4>
+
+            {% if report.parsed_detections %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Defect Type</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in report.parsed_detections %}
+                    <tr>
+                        <td><strong>{{ d.name }}</strong></td>
+                        <td>{{ d.confidence }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="color:#64748b;font-size:13px;margin:8px 0;">
+                No damage detected above confidence threshold (0.15).
+            </p>
+            {% endif %}
+        </div>
+
+        <!-- Card 2: Repair Priority & Decision Support -->
+        <div class="card">
+            <h3 style="margin:0 0 14px;color:#0f172a;font-size:16px;">Decision Support &amp; Repair Priority</h3>
+
+            <div style="margin-bottom:16px;">
+                <strong style="display:block;font-size:12px;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Recommended Priority</strong>
+                <span class="badge priority-{{ report.repair_priority|lower }}" style="font-size:14px;padding:6px 14px;">
+                    {{ report.repair_priority }} Priority
+                </span>
+            </div>
+
+            <p style="margin:8px 0;">
+                <strong>Corridor Traffic Volume:</strong>
+                {{ report.traffic_level }} Traffic
+            </p>
+
+            <div style="background:#f8fafc;border-left:4px solid #2563eb;padding:12px 14px;border-radius:6px;margin:16px 0;">
+                <strong style="display:block;font-size:12px;color:#1e40af;margin-bottom:4px;text-transform:uppercase;">Triage Justification Rationale</strong>
+                <p style="margin:0;font-size:13px;line-height:1.5;color:#334155;">
+                    {{ report.priority_reason }}
+                </p>
+            </div>
+
+            <small style="color:#64748b;display:block;margin-top:14px;line-height:1.5;">
+                <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><strong>Engineering Disclaimer:</strong> Estimated severity and repair priority are automated rule-based decision support triage recommendations to guide municipal inspections. They do not represent verified structural engineering certifications or pothole depth measurements.
+            </small>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

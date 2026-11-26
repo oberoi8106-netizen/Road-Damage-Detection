@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}RoadGuard | Detect. Report. Repair.{% endblock %}</title>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    {% block head_extra %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="{{ url_for('home') }}" class="brand-link">
+                <!-- Blue road-perspective icon matching Image 1 -->
+                <svg class="brand-icon-svg" width="30" height="24" viewBox="0 0 30 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M4 23L10 1H20L26 23H4Z" fill="#1D4ED8"/>
+                    <line x1="15" y1="3" x2="15" y2="7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="15" y1="10" x2="15" y2="14" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="15" y1="17" x2="15" y2="21" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-title">RoadGuard</span>
+                <span class="sr-only">RoadGuard AI - Damage Detection &amp; Priority Portal</span>
+            </a>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav id="siteNav">
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('home') }}" class="nav-link-pill {% if request.path == '/' %}active{% endif %}">Home</a></li>
+                    <li><a href="{{ url_for('home') }}#report-section" class="nav-link">Report Road Damage</a></li>
+                    <li><a href="{{ url_for('home') }}#track-section" class="nav-link">Track Reports</a></li>
+                    <li><a href="{{ url_for('home') }}#about-section" class="nav-link">About</a></li>
+                    <li><a href="{{ url_for('home') }}#contact-section" class="nav-link">Contact</a></li>
+
+                    <!-- Separate Authentication States -->
+                    {% if session.get('user_id') %}
+                        <!-- Normal User Logged In -->
+                        <li>
+                            <a href="{{ url_for('user_dashboard') }}" class="nav-btn-user">
+                                <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="17" x2="9" y2="12"/><line x1="13" y1="17" x2="13" y2="8"/><line x1="17" y1="17" x2="17" y2="14"/></svg><span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('user_logout') }}" class="nav-btn-logout">
+                                Sign Out ({{ session.get('user_name', '').split()[0] }})
+                            </a>
+                        </li>
+                    {% elif session.get('admin_id') %}
+                        <!-- Admin Logged In -->
+                        <li>
+                            <a href="{{ url_for('admin_control_center') }}" class="nav-btn-admin">
+                                <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Control Center</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('admin_logout') }}" class="nav-btn-logout">
+                                Sign Out ({{ session.get('admin_username') }})
+                            </a>
+                        </li>
+                    {% else %}
+                        <!-- Public Visitor -->
+                        <li>
+                            <a href="{{ url_for('user_login') }}" class="nav-btn-login">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                </svg>
+                                <span>Login</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer matching Image 1 with discreet Authority Access link -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-brand-title">RoadGuard</div>
+                <div class="footer-tagline">Smarter Roads. Safer India.</div>
+            </div>
+
+            <div class="footer-center">
+                <a href="#about-section">Privacy Policy</a>
+                <span class="footer-divider">|</span>
+                <a href="#about-section">Terms of Service</a>
+                <span class="footer-divider">|</span>
+                <a href="#contact-section">Contact</a>
+                <span class="footer-divider">|</span>
+                <a href="{{ url_for('authority_login') }}" class="footer-authority-link">
+                    <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Authority Access
+                </a>
+            </div>
+
+            <div class="footer-right">
+                <!-- GitHub -->
+                <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" class="footer-social-icon">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                </a>
+                <!-- YouTube -->
+                <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube" class="footer-social-icon">
+                    <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="footer-social-icon">
+                    <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Client Scripts -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>
